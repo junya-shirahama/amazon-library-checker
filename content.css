@@ -1,0 +1,70 @@
+#calil-library-panel {
+  border: 1px solid #d5d9d9;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  background: #fafffa;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #0f1111;
+}
+
+#calil-library-panel .calil-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+#calil-library-panel .calil-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 3px 0;
+}
+
+#calil-library-panel details {
+  flex: 1;
+}
+
+#calil-library-panel summary {
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+#calil-library-panel .calil-branches {
+  margin: 4px 0 4px 22px;
+  padding: 0;
+  color: #565959;
+  font-size: 13px;
+}
+
+#calil-library-panel .calil-branches li {
+  list-style: none;
+}
+
+#calil-library-panel a {
+  color: #007185;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#calil-library-panel a:hover {
+  text-decoration: underline;
+}
+
+#calil-library-panel p {
+  margin: 0 0 6px;
+}
+
+#calil-library-panel .calil-options-btn {
+  display: block;
+  margin: 4px 0 8px;
+  padding: 4px 12px;
+  border: 1px solid #d5d9d9;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+#calil-library-panel .calil-options-btn:hover {
+  background: #f7fafa;
+}

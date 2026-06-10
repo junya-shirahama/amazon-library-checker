@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "図書館蔵書チェッカー(東京都)",
+  "version": "1.1.0",
+  "description": "Amazonの書籍・Kindle本ページで、東京都内の選択した図書館の蔵書状況を表示します(カーリルAPI使用)",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.calil.jp/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.amazon.co.jp/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html"
+}

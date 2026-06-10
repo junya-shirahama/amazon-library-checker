@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>図書館蔵書チェッカー 設定</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 560px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #0f1111;
+      line-height: 1.7;
+    }
+    h1 { font-size: 20px; }
+    h2 { font-size: 16px; margin-top: 32px; border-top: 1px solid #e3e6e6; padding-top: 24px; }
+    label { font-weight: 700; display: block; margin-bottom: 4px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1px solid #888c8c;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 12px;
+      padding: 8px 24px;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #ffd814;
+      cursor: pointer;
+    }
+    button:hover { background: #f7ca00; }
+    button.secondary { background: #fff; border: 1px solid #d5d9d9; }
+    button.secondary:hover { background: #f7fafa; }
+    #status, #libraryStatus { margin-top: 12px; min-height: 1.5em; }
+    .ok { color: #067d62; }
+    .error { color: #cc0c39; }
+    .warn { color: #b55a00; }
+    #libraryList {
+      margin-top: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid #e3e6e6;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    #libraryList:empty { display: none; }
+    #libraryList label {
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 0;
+      margin: 0;
+    }
+    .note { font-size: 13px; color: #565959; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <h1>📚 図書館蔵書チェッカー 設定</h1>
+
+  <h2 style="border-top: none; padding-top: 0; margin-top: 24px;">1. APIキー</h2>
+  <p>
+    カーリルAPIのアプリケーションキーを入力してください。キーは
+    <a href="https://calil.jp/api/dashboard/" target="_blank" rel="noopener">カーリルAPIダッシュボード</a>
+    で無料で取得できます(メールアドレスの登録のみ)。
+  </p>
+  <label for="appkey">アプリケーションキー</label>
+  <input id="appkey" type="text" autocomplete="off" placeholder="例: abcdef0123456789..." />
+  <button id="save">保存して接続テスト</button>
+  <div id="status"></div>
+
+  <h2>2. 利用する図書館(東京都)</h2>
+  <p>
+    蔵書を確認したい図書館にチェックを入れてください(チェックすると自動保存されます)。
+    選択数が多いほど検索に時間がかかり、APIの利用枠(1時間あたり1000書籍リクエスト)も早く消費するため、
+    <strong>普段使う数館程度</strong>がおすすめです。
+  </p>
+  <button id="loadLibraries" class="secondary">図書館リストを取得 / 更新</button>
+  <div id="libraryStatus"></div>
+  <div id="libraryList"></div>
+
+  <p class="note">
+    蔵書データは <a href="https://calil.jp/" target="_blank" rel="noopener">カーリル</a> の図書館APIを利用しています。
+  </p>
+  <script src="options.js"></script>
+</body>
+</html>
