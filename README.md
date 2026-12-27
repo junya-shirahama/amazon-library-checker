@@ -36,7 +36,7 @@ Amazon.co.jp の書籍・Kindle本の商品ページを開くと、東京都内�
 | `background.js` | カーリル蔵書検索 API(`/check`)の呼び出し・ポーリング・キャッシュ |
 | `options.html/js` | API キーの設定と、図書館データベース API(`/library`)による図書館選択 |
 
-ISBN は「商品詳細欄 → URL の ASIN(紙書籍は ASIN = ISBN-10)→ Kindle ページのフォーマット切替欄にある紙版リンク」の順で検出します。
+ISBN は「商品詳細欄 → URL の ASIN(紙書籍は ASIN = ISBN-10)→ Kindle ページ内の紙版リンク(フォーマット切替欄 → 出品一覧ポップアップ → レビュー欄)」の順で検出します。
 
 ## クレジット
 

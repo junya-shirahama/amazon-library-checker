@@ -14,6 +14,9 @@
     休館中: '🚫',
   };
 
+  // レビュー欄の「フォーマット: 単行本」などから紙版を見分ける
+  const PRINT_FORMATS = /単行本|文庫|新書|ペーパーバック|ハードカバー|大型本|コミック|ムック/;
+
   let lastUrl = '';
   let running = false;
 
@@ -105,16 +108,49 @@
     return m && isValidIsbn10(m[1]) ? m[1] : null;
   }
 
-  // Kindleページではフォーマット切替欄から紙版のASIN(=ISBN-10)を探す
+  // Kindleページから紙版のASIN(=ISBN-10)を探す。
+  // おすすめ商品など別の本を拾わないよう、この本の別フォーマットを指す要素だけを見る。
   function findPrintEditionIsbn() {
+    return findIsbnInSwatches() || findIsbnInOfferPopover() || findIsbnInReviews();
+  }
+
+  // 旧レイアウト: フォーマット切替欄
+  function findIsbnInSwatches() {
     const links = document.querySelectorAll(
       '#tmmSwatches a[href*="/dp/"], [id^="tmm-grid-swatch"] a[href*="/dp/"], #formats a[href*="/dp/"]'
     );
     for (const a of links) {
-      const m = (a.getAttribute('href') || '').match(/\/dp\/(\d{9}[\dX])(?:[/?]|$)/);
-      if (m && isValidIsbn10(m[1])) return m[1];
+      const isbn = isbnFromHref(a, /\/dp\/(\d{9}[\dX])(?:[/?]|$)/);
+      if (isbn) return isbn;
     }
     return null;
+  }
+
+  // 新レイアウト: 「その他中古品、新品、コレクター商品」ポップアップの紙版リンク
+  function findIsbnInOfferPopover() {
+    const links = document.querySelectorAll('#mediaMatrixGridAODPopover_feature_div a');
+    for (const a of links) {
+      const id = a.getAttribute('data-csa-c-item-id') || '';
+      if (/^\d{9}[\dX]$/.test(id) && isValidIsbn10(id)) return id;
+      const isbn = isbnFromHref(a, /\/gp\/offer-listing\/(\d{9}[\dX])(?:[/?]|$)/);
+      if (isbn) return isbn;
+    }
+    return null;
+  }
+
+  // 予備: 紙版に付いたレビューのリンク(同じ作品の別の版を指すことがあるため最後に使う)
+  function findIsbnInReviews() {
+    for (const a of document.querySelectorAll('a[data-hook="format-strip"]')) {
+      if (!PRINT_FORMATS.test(a.textContent)) continue;
+      const isbn = isbnFromHref(a, /\/customer-reviews\/(\d{9}[\dX])(?:[/?]|$)/);
+      if (isbn) return isbn;
+    }
+    return null;
+  }
+
+  function isbnFromHref(a, pattern) {
+    const m = (a.getAttribute('href') || '').match(pattern);
+    return m && isValidIsbn10(m[1]) ? m[1] : null;
   }
 
   function isValidIsbn10(isbn) {
